@@ -10,6 +10,7 @@ fetchTimeout: 180000
 engineStrict: false
 minimumReleaseAge: 10080
 minimumReleaseAgeExclude:
+  - '@unabandoned/*'
   - '@vscode/*'
 strictDepBuilds: true
 # See sideEffectsCache in the root pnpm-workspace.yaml. build builds for the Node.js that runs pnpm
@@ -33,4 +34,8 @@ allowBuilds:
   esbuild@0.27.2: true
   fsevents@2.3.3: true
 overrides:
+  'color-convert': npm:@unabandoned/color-convert@^3.3.0
+  'events': npm:@unabandoned/events@^3.3.8
+  'readable-stream': npm:@unabandoned/readable-stream@^4.9.0
+  'string_decoder': npm:@unabandoned/string_decoder@^1.4.4
   yauzl: ^3.3.1

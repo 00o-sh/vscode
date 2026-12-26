@@ -11,6 +11,7 @@ minimumReleaseAge: 10080
 minimumReleaseAgeExclude:
   - '@github/copilot*'
   - '@microsoft/copilot-sdk*'
+  - '@unabandoned/*'
   - '@vscode/*'
   - '@xterm/*'
   - node-pty
@@ -50,6 +51,9 @@ allowBuilds:
   koffi@3.2.1: false
   node-pty@1.2.0-beta.19: true
 overrides:
+  'buffer': npm:@unabandoned/buffer@^6.0.9
+  'readable-stream': npm:@unabandoned/readable-stream@^4.9.0
+  'string_decoder': npm:@unabandoned/string_decoder@^1.4.4
   kerberos@2.1.1>node-addon-api: 7.1.0
   koffi: 3.2.1
   yauzl: ^3.3.1

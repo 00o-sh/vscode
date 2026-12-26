@@ -19,7 +19,7 @@
     "axe-playwright": "^2.1.0",
     "chai": "^4.2.0",
     "css-loader": "^6.9.1",
-    "file-loader": "^6.2.0",
+    "file-loader": "npm:@unabandoned/file-loader@^7.0.0",
     "playwright": "^1.61.1",
     "rollup": "^4.59.0",
     "style-loader": "^3.3.2",

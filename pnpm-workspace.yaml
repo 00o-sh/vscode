@@ -73,6 +73,7 @@ minimumReleaseAgeExclude:
   - '@openai/codex*'
   - '@playwright/*'
   - '@typescript/*'
+  - '@unabandoned/*'
   - '@vscode/*'
   - '@xterm/*'
   - electron
@@ -152,6 +153,19 @@ allowBuilds:
   utf-8-validate@5.0.10: true
   windows-foreground-love@0.6.1: true
 overrides:
+  'browserify-zlib': npm:@unabandoned/browserify-zlib@^2.0.5
+  'buffer': npm:@unabandoned/buffer@^6.0.9
+  'color-convert': npm:@unabandoned/color-convert@^3.3.0
+  'color-string': npm:@unabandoned/color-string@^2.3.0
+  'events': npm:@unabandoned/events@^3.3.8
+  'file-loader': npm:@unabandoned/file-loader@^7.0.0
+  'path-browserify': npm:@unabandoned/path-browserify@^1.0.5
+  'readable-stream': npm:@unabandoned/readable-stream@^4.9.0
+  'ret': npm:@unabandoned/ret@^0.5.7
+  'send': npm:@unabandoned/send@^2.1.0
+  'serve-static': npm:@unabandoned/serve-static@^4.0.0
+  'string_decoder': npm:@unabandoned/string_decoder@^1.4.4
+  'util': npm:@unabandoned/util@^0.12.14
   node-gyp-build: 4.8.1
   kerberos@2.1.1>node-addon-api: 7.1.0
   koffi: 3.2.1
