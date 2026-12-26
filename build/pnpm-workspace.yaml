@@ -34,6 +34,7 @@ allowBuilds:
   esbuild@0.27.2: true
   fsevents@2.3.3: true
 overrides:
+  'debug': npm:@unabandoned/debug@^5.0.0
   'color-convert': npm:@unabandoned/color-convert@^3.3.0
   'events': npm:@unabandoned/events@^3.3.8
   'readable-stream': npm:@unabandoned/readable-stream@^4.9.0

@@ -4,5 +4,12 @@
 	"comment": "Pinned dependency set for the build/agent-sdk claude tarball. The package-lock.json alongside is the source of truth for transitive deps — produce.ts runs `npm ci` against this directory to get byte-deterministic output across pipeline runs.",
 	"dependencies": {
 		"@anthropic-ai/claude-agent-sdk": "0.3.341"
+	},
+	"overrides": {
+		"debug": "npm:@unabandoned/debug@^5.0.0",
+		"http-errors": "npm:@unabandoned/http-errors@^3.0.0",
+		"mime-types": "npm:@unabandoned/mime-types@^4.0.0",
+		"send": "npm:@unabandoned/send@^2.1.0",
+		"serve-static": "npm:@unabandoned/serve-static@^4.0.0"
 	}
 }

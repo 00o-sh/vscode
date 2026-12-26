@@ -27,7 +27,7 @@ const allowedImporterRoots = [
 	resolvePackageFolder('@microsoft/dev-tunnels-contracts'),
 ];
 const READABLE_STREAM_ROOT = resolvePackageFolder('readable-stream');
-const readableStreamBrowserPath = path.join(READABLE_STREAM_ROOT, 'readable-browser.js');
+const readableStreamBrowserPath = path.join(READABLE_STREAM_ROOT, 'lib', 'ours', 'browser.js');
 const bufferPath = path.join(resolvePackageFolder('buffer'), 'index.js');
 const eventsPath = path.join(resolvePackageFolder('events'), 'events.js');
 const nodeBuiltinNames = ['net', 'os', 'path', 'crypto', 'child_process', 'fs', 'http', 'https', 'tls', 'dns', 'zlib'];

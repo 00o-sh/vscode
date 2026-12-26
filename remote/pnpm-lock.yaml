@@ -182,6 +182,7 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
+  debug: npm:@unabandoned/debug@^5.0.0
   buffer: npm:@unabandoned/buffer@^6.0.9
   readable-stream: npm:@unabandoned/readable-stream@^4.9.0
   string_decoder: npm:@unabandoned/string_decoder@^1.4.4
@@ -598,6 +599,15 @@ packages:
     resolution: {integrity: sha512-WzSndUvXqTj7Y2uEkUJshzfKQjbc3GAljT0Q6ICBIu7k/o0P6HqIDG7R5UMFXlOaWH1zhgIypbzDKMRd0ETmhQ==}
     engines: {node: '>=14'}
 
+  '@unabandoned/debug@5.0.0':
+    resolution: {integrity: sha512-s3o5U4w5PQ0godUoNc7BujQxHVc1Qg4+SiC6ExDJm+eYYaTvadjteW1Fg2nzQnhzMdo4F672rQNWiOOWcUd2Uw==}
+    engines: {node: '>=22.12'}
+    peerDependencies:
+      supports-color: '*'
+    peerDependenciesMeta:
+      supports-color:
+        optional: true
+
   '@unabandoned/events@3.3.8':
     resolution: {integrity: sha512-I4P3IzTgIm0CdyGQE80f+BLNKah96WLfOO3H0g7ap3sFOR5sE5gsz8bHMxta+1uwVp+SsQBljycsi+Q7aPSsRg==}
     engines: {node: '>=0.8.x'}
@@ -739,15 +749,6 @@ packages:
     resolution: {integrity: sha512-yki5XnKuf750l50uGTllt6kKILY4nQ1eNIQatoXEByZ5dWgnKqbnqmTrBE5B4N7lrMJKQ2ytWMiTO2o0v6Ew/w==}
     engines: {node: '>= 0.6'}
 
-  debug@4.3.4:
-    resolution: {integrity: sha512-PRWFHuSU3eDtQJPvnNY7Jcket1j0t5OuOsFzPPzsekD52Zl8qUfFIPEiswXqIvHWGVHOgX+7G/vCNNhehwxfkQ==}
-    engines: {node: '>=6.0'}
-    peerDependencies:
-      supports-color: '*'
-    peerDependenciesMeta:
-      supports-color:
-        optional: true
-
   decompress-response@6.0.0:
     resolution: {integrity: sha512-aW35yZM6Bb/4oJlZncMH2LCoZtJXTRxES17vE3hoRiowU2kWHaJKFkSBDnDR+cm9J+9QhXmREyIfv0pji9ejCQ==}
     engines: {node: '>=10'}
@@ -863,8 +864,8 @@ packages:
     engines: {node: '>=10'}
     hasBin: true
 
-  ms@2.1.2:
-    resolution: {integrity: sha512-sGkPx+VjMtmA6MX27oA4FBFELFCZZ4S4XqeGOXCv68tT+jb3vk/RyaKWP0PTKyWtmLSM0b+adUTEvbs1PEaH2w==}
+  ms@2.1.3:
+    resolution: {integrity: sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==}
 
   napi-build-utils@1.0.2:
     resolution: {integrity: sha512-ONmRUqK7zj7DWX0D9ADe03wbwOBZxNAfF20PlGfCWQcD3+/MakShIHrMqx9YwPTfxDdF1zLeL+RGZiR9kGMLdg==}
@@ -1177,6 +1178,10 @@ snapshots:
 
   '@unabandoned/buffer@6.0.9': {}
 
+  '@unabandoned/debug@5.0.0':
+    dependencies:
+      ms: 2.1.3
+
   '@unabandoned/events@3.3.8': {}
 
   '@unabandoned/readable-stream@4.9.0':
@@ -1206,7 +1211,7 @@ snapshots:
     dependencies:
       '@tootallnate/once': 3.0.1
       agent-base: 7.1.1
-      debug: 4.3.4
+      debug: '@unabandoned/debug@5.0.0'
       http-proxy-agent: 7.0.0
       https-proxy-agent: 7.0.2
       socks-proxy-agent: 8.0.4
@@ -1291,7 +1296,7 @@ snapshots:
 
   agent-base@7.1.1:
     dependencies:
-      debug: 4.3.4
+      debug: '@unabandoned/debug@5.0.0'
     transitivePeerDependencies:
       - supports-color
 
@@ -1316,10 +1321,6 @@ snapshots:
   commander@8.3.0: {}
 
   cookie@0.7.2: {}
-
-  debug@4.3.4:
-    dependencies:
-      ms: 2.1.2
 
   decompress-response@6.0.0:
     dependencies:
@@ -1352,14 +1353,14 @@ snapshots:
   http-proxy-agent@7.0.0:
     dependencies:
       agent-base: 7.1.1
-      debug: 4.3.4
+      debug: '@unabandoned/debug@5.0.0'
     transitivePeerDependencies:
       - supports-color
 
   https-proxy-agent@7.0.2:
     dependencies:
       agent-base: 7.1.1
-      debug: 4.3.4
+      debug: '@unabandoned/debug@5.0.0'
     transitivePeerDependencies:
       - supports-color
 
@@ -1438,7 +1439,7 @@ snapshots:
 
   mkdirp@1.0.4: {}
 
-  ms@2.1.2: {}
+  ms@2.1.3: {}
 
   napi-build-utils@1.0.2: {}
 
@@ -1514,7 +1515,7 @@ snapshots:
   socks-proxy-agent@8.0.4:
     dependencies:
       agent-base: 7.1.1
-      debug: 4.3.4
+      debug: '@unabandoned/debug@5.0.0'
       socks: 2.8.8
     transitivePeerDependencies:
       - supports-color

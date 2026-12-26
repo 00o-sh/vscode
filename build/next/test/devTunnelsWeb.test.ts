@@ -30,7 +30,7 @@ suite('Dev Tunnels browser bundle', () => {
 			const map: RawSourceMap = JSON.parse(await fs.promises.readFile(path.join(outDir, 'devTunnelsModule.js.map'), 'utf8'));
 			// Run the bundle like a browser would: with web globals only, and no `process`, `Buffer` or `require`.
 			const script = await esbuild.transform(code, { loader: 'js', format: 'iife', globalName: 'devTunnels', target: 'es2024' });
-			const context = vm.createContext({ crypto: webcrypto, TextEncoder, TextDecoder, atob, btoa, queueMicrotask, setTimeout, clearTimeout });
+			const context = vm.createContext({ crypto: webcrypto, AbortController, AbortSignal, TextEncoder, TextDecoder, atob, btoa, queueMicrotask, setTimeout, clearTimeout });
 			vm.runInContext('globalThis.self = globalThis;', context);
 			vm.runInContext(script.code, context);
 			assert.deepStrictEqual({
