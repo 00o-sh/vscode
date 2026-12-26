@@ -24,9 +24,8 @@ fn should_skip_first_segment(archive: &mut ZipArchive<File>) -> bool {
 			.by_index_raw(0)
 			.expect("expected not to have an empty archive");
 
-		let path = file
-			.enclosed_name()
-			.expect("expected to have path")
+		let enclosed = file.enclosed_name().expect("expected to have path");
+		let path = enclosed
 			.iter()
 			.next()
 			.expect("expected to have non-empty name");
@@ -75,7 +74,7 @@ where
 				// are skipped; non-directory entries with an empty relative path
 				// fall through to `safe_extract_join`, which rejects them.
 				if relative.as_os_str().is_empty()
-					&& (file.is_dir() || file.name().ends_with('/'))
+					&& (file.is_dir() || file.name().is_ok_and(|n| n.ends_with('/')))
 				{
 					continue;
 				}
@@ -84,7 +83,7 @@ where
 			None => continue,
 		};
 
-		if file.is_dir() || file.name().ends_with('/') {
+		if file.is_dir() || file.name().is_ok_and(|n| n.ends_with('/')) {
 			fs::create_dir_all(&outpath)
 				.map_err(|e| wrap(e, format!("could not create dir for {}", outpath.display())))?;
 			ensure_canonical_within_root(&canonical_root, &outpath)?;
@@ -135,7 +134,7 @@ where
 				format!(
 					"unable to open file to write {} (from {:?})",
 					outpath.display(),
-					file.enclosed_name().map(|p| p.to_string_lossy()),
+					file.enclosed_name(),
 				),
 			)
 		})?;
@@ -152,7 +151,10 @@ where
 }
 
 #[cfg(unix)]
-fn apply_permissions(file: &ZipFile, outpath: &Path) -> Result<(), WrappedError> {
+fn apply_permissions<R: io::Read>(
+	file: &ZipFile<'_, R>,
+	outpath: &Path,
+) -> Result<(), WrappedError> {
 	use std::os::unix::fs::PermissionsExt;
 
 	if let Some(mode) = file.unix_mode() {
@@ -168,6 +170,9 @@ fn apply_permissions(file: &ZipFile, outpath: &Path) -> Result<(), WrappedError>
 }
 
 #[cfg(windows)]
-fn apply_permissions(_file: &ZipFile, _outpath: &Path) -> Result<(), WrappedError> {
+fn apply_permissions<R: io::Read>(
+	_file: &ZipFile<'_, R>,
+	_outpath: &Path,
+) -> Result<(), WrappedError> {
 	Ok(())
 }
