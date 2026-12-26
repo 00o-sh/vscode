@@ -487,7 +487,7 @@
   "devDependencies": {
     "@types/mocha": "^10.0.10",
     "@types/node": "24.x",
-    "util": "^0.12.4"
+    "util": "npm:@unabandoned/util@^0.12.14"
   },
   "dependencies": {
     "@emmetio/css-parser": "^0.4.1",
