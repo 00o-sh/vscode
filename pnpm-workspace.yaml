@@ -153,6 +153,9 @@ allowBuilds:
   utf-8-validate@5.0.10: true
   windows-foreground-love@0.6.1: true
 overrides:
+  'debug': npm:@unabandoned/debug@^5.0.0
+  'http-errors': npm:@unabandoned/http-errors@^3.0.0
+  'mime-types': npm:@unabandoned/mime-types@^4.0.0
   'browserify-zlib': npm:@unabandoned/browserify-zlib@^2.0.5
   'buffer': npm:@unabandoned/buffer@^6.0.9
   'color-convert': npm:@unabandoned/color-convert@^3.3.0
